@@ -7,6 +7,10 @@ def loadWordlist(file_path): # Loads a file as a list into memory, removing newl
             output.append(line.strip())
     return output
 
+def printlist(list):
+	for i in list:
+		print(i)
+
 def extract(pattern, string): # Returns a string matching a regex
     search = re.search(pattern, string)
     target = search.group
