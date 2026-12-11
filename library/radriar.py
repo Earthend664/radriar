@@ -11,7 +11,7 @@ def printlist(list):
 	for i in list:
 		print(i)
 
-def extract(pattern, string): # Returns a string matching a regex
+def extract(pattern, string): # Returns the first string matching a regex
     search = re.search(pattern, string)
     target = search.group
     return target
