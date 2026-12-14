@@ -59,53 +59,53 @@ TURTLE = f"{GREEN}🐢{RESET}"
 # Windows for some reason has the UTF Checked box reversed. So we need to check which os we are using to use the right character.
 os_type = platform.system()
 if os_type == "Windows":
-    TICKED = "🗹"
+	TICKED = "🗹"
 else:
-    TICKED = "☑"
+	TICKED = "☑"
 
 def _trueLength(line):
-    colours = (GREEN, PURPLE, BLUE, RED, YELLOW, MAGENTA, RESET, BOLD)
-    for colour in colours:
-        if colour in line:
-            line = line.replace(colour, "")
-    if '🐢' in line:
-        turtle = True
-        return len(line) + 1
-    return len(line)
+	colours = (GREEN, PURPLE, BLUE, RED, YELLOW, MAGENTA, RESET, BOLD)
+	for colour in colours:
+		if colour in line:
+			line = line.replace(colour, "")
+	if '🐢' in line:
+		turtle = True
+		return len(line) + 1
+	return len(line)
 
 def clearLine():
-    sys.stdout.write('\033[1A')
-    sys.stdout.write('\033[2K')
-    sys.stdout.flush()
+	sys.stdout.write('\033[1A')
+	sys.stdout.write('\033[2K')
+	sys.stdout.flush()
 
 def printTitle(line, colour=GREEN):
-    raw = line.strip()
-    line_length = _trueLength(raw)
-    top_border = colour + "╔" + ("═" * (line_length + 2)) + "╗"
-    heading = f"║ {RESET}{raw}{colour} ║"
-    bot_border = "╚" + ("═" * (line_length + 2)) + "╝" + RESET
-    print(top_border)
-    print(heading)
-    print(bot_border)
+	raw = line.strip()
+	line_length = _trueLength(raw)
+	top_border = colour + "╔" + ("═" * (line_length + 2)) + "╗"
+	heading = f"║ {RESET}{raw}{colour} ║"
+	bot_border = "╚" + ("═" * (line_length + 2)) + "╝" + RESET
+	print(top_border)
+	print(heading)
+	print(bot_border)
 
 def printHeading(line, colour=BLUE, bold=True):
-    line = line.strip()
-    line_length = _trueLength(line)
-    top_border = colour + "┏" + ("━" * (line_length + 2)) + "┓"
-    heading = f"┃ {RESET}{BOLD if bold else None}{line}{RESET}{colour} ┃"
-    bot_border = "┗" + ("━" * (line_length + 2)) + "┛" + RESET
-    print(top_border)
-    print(heading)
-    print(bot_border)
+	line = line.strip()
+	line_length = _trueLength(line)
+	top_border = colour + "┏" + ("━" * (line_length + 2)) + "┓"
+	heading = f"┃ {RESET}{BOLD if bold else None}{line}{RESET}{colour} ┃"
+	bot_border = "┗" + ("━" * (line_length + 2)) + "┛" + RESET
+	print(top_border)
+	print(heading)
+	print(bot_border)
 
 def debugPrint(string):
-    print(f"[{YELLOW}+{RESET}]{RESET} {string}")
+	print(f"[{YELLOW}+{RESET}]{RESET} {string}")
 
 def successPrint(string, alt=False):
-    if alt:
-        print(f"{BOLD}[{GREEN}+{RESET}{BOLD}]{RESET} {string}")
-    else:
-        print(f"{GREEN}{BOLD}[+]{RESET} {string}")
+	if alt:
+		print(f"{BOLD}[{GREEN}+{RESET}{BOLD}]{RESET} {string}")
+	else:
+		print(f"{GREEN}{BOLD}[+]{RESET} {string}")
 
 def infoPrint(string, indent=0, colour=BLUE, bold=False, alt=False):
-    print(f"{"  "*indent}{BOLD if bold else ""}{"" if alt else colour}[{colour if alt else ""}+{RESET if alt else ""}{BOLD if bold else ""}]{RESET} {string}")
+	print(f"{"  "*indent}{BOLD if bold else ""}{"" if alt else colour}[{colour if alt else ""}+{RESET if alt else ""}{BOLD if bold else ""}]{RESET} {string}")
